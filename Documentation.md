@@ -21,9 +21,7 @@ sequenceDiagram
     InviterAgent-->>-Inviter: oob-invitation url
     Inviter->>Media: Publish invitation  
 ```  
-
-## Steps  
-
+**Steps** 
 1) Inviter request the InviterAgent to create an invitation. The Inviter provides the service-endpoint, the alias of the connection and the invitation mode (simple/multi)
 2) InviterAgent takes the service-endpoint and creates a DID (myDID)
 3) InviterAgent creates an oob-invitation message URL with the DID 
@@ -73,7 +71,8 @@ sequenceDiagram
     InviterAgent->>InviteeAgent: reply with message, DID rotation
     InviteeAgent->>InviteeAgent: update connection record with new DID
 
-```
+```  
+**Steps**
 1) Invitee reads the invitation from the Media (website, email, card, qr code, etc.)
 2) Invitee requests the InviteeAgent to receive the invitation. The Invitee provides the oob-invitation URL and an alias for the connection.
 3) InviteeAgent creates a DID (myDID).
