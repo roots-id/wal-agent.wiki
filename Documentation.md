@@ -11,7 +11,7 @@ sequenceDiagram
     participant InviterDB
     participant Media
 
-    note right of Media: Media used to<br>publish invitations:<br>website, email, card,<br>qr code, etc.
+    note right of Media: Resource used to<br>publish invitations:<br>website, email, card,<br>qr code, etc.
     Inviter->>+InviterAgent: create-invitation
     InviterAgent->>InviterAgent: create DID 
     InviterAgent->>InviterAgent: create invitation message URL 
