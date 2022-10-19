@@ -100,7 +100,9 @@ sequenceDiagram
 Review and add invitation state changes.
 
 # Issue Credential
-## WACI Flow
+
+## WACI DIDComm - Issue Credential Flow
+
 ```mermaid
 sequenceDiagram
     autonumber
@@ -109,44 +111,49 @@ sequenceDiagram
     participant Media
     participant Holder Agent
     actor Holder
-    note over Issuer, Holder: Invitation
-    Issuer ->>+ Issuer Agent: Create invitation
-    Issuer Agent ->>- Issuer: Invitation
-    Issuer ->> Media: Publish invitation
-    Holder ->> Holder Agent: Read invitation
-    Holder Agent ->> Media: Read invitation
-    Media ->> Holder Agent: Invitation
-    Holder Agent ->> Issuer Agent: Accept invitation
-    Issuer Agent ->> Holder Agent: Create connection
-    note over Issuer, Holder: Issue Credential
-    Holder Agent ->> Issuer Agent: Propose Credential
-    Issuer Agent ->> Issuer Agent: Validate proposal
-    Issuer Agent ->> Holder Agent:Sends credential manifest and Fulfillment preview
-    Holder Agent ->> Holder: Present manifest and preview
-    Holder ->> Holder Agent: Accept manifest and preview
-    Holder Agent ->> Issuer Agent: Send credential application
+
+    note over Issuer, Holder: Protocol starts with an OOB invitation. goal_code: "streamlined-vc"
+    
+    Holder Agent ->> Issuer Agent: propose-credential
+    Issuer Agent ->> Issuer Agent: validate proposal
+    Issuer Agent ->> Holder Agent: offer-credential (credential manifest)
+    Holder Agent ->> Holder: Present credential manifest
+    Holder ->> Holder Agent: Accepts manifest
+    Holder Agent ->> Issuer Agent: request-credential (credential application)
     Issuer Agent ->> Issuer Agent: Validate application
-    Issuer Agent ->> Holder Agent: Send credential fullfillment
-    Holder Agent ->> Holder: Present Fulfillment
-    Holder ->> Holder Agent: Accept Fulfillment
-    Holder Agent ->> Issuer Agent: Accept Fulfillment
-```
-## References
+    Issuer Agent ->> Holder Agent: issue-credential (credential fulfilment)
+    Holder Agent ->> Issuer Agent: ack
+```  
+**Steps:**
 
-## V1 rfc-0063
 
-[0036-issue-credential](https://github.com/hyperledger/aries-rfcs/tree/main/features/0036-issue-credential)
+1) Holder Agent sends `propose-credential` - Tells what the Holder hopes to receive; Holder Agent state changes to `proposal_sent`
+2) Issuer Agent recieves and validates the proposal; Issuer Agent state changes to `proposal_received`
+3) Issuer Agent sends `offer-credential` - Tells what the Issuer intends to issue; Issuer Agent state changes to `offer_sent`
+4) Holder Agent receives the credential manifest and presents it to the Holder; Holder Agent state changes to `offer_received`
+5) Holder accepts the manifest
+6) Holder Agent sends `request-credential` - If neither of the previous message types is used, this is the message that begins the protocol; Holder Agent state changes to `request_sent`
+7) Issuer Agent recieves and validates the credential application; Issuer Agent state changes to `request_received`
+8) `issue-credential` - Attachment payload contains the actual credential. Issuer Agent state changes to `credential_issued`
+9) ack - Acknowledgement that the credential has been received; Holder Agent state changes to `credential-received`
 
-[0036-issue-credential AATH](https://github.com/hyperledger/aries-agent-test-harness/blob/main/aries-test-harness/features/0036-issue-credential.feature)
 
-## V2 rfc-0453
+# References
 
-[0453-issue-credential-v2](https://github.com/hyperledger/aries-rfcs/tree/cd27fc64aa2805f756a118043d7c880354353047/features/0453-issue-credential-v2)  
-[0453-issue-credential-v2 AATH](https://github.com/hyperledger/aries-agent-test-harness/blob/main/aries-test-harness/features/0453-issue-credential-v2.feature)
+## V1 RFC-0063
 
-## V3 WACI
+- [0036-issue-credential](https://github.com/hyperledger/aries-rfcs/tree/main/features/0036-issue-credential)
 
-[waci-didcomm](https://identity.foundation/waci-didcomm)   
-[issue-credential-v3](https://github.com/decentralized-identity/waci-didcomm/tree/main/issue_credential)  
-[issue-credential-v3 AATH](https://github.com/hyperledger/aries-agent-test-harness/blob/main/aries-test-harness/features/issue-credential-v3.feature)  
-[credential manifest](https://identity.foundation/credential-manifest/#credential-manifest-2)
+- [0036-issue-credential AATH](https://github.com/hyperledger/aries-agent-test-harness/blob/main/aries-test-harness/features/0036-issue-credential.feature)
+
+## V2 RFC-0453
+
+- [0453-issue-credential-v2](https://github.com/hyperledger/aries-rfcs/tree/cd27fc64aa2805f756a118043d7c880354353047/features/0453-issue-credential-v2)  
+- [0453-issue-credential-v2 AATH](https://github.com/hyperledger/aries-agent-test-harness/blob/main/aries-test-harness/features/0453-issue-credential-v2.feature)
+
+## V3 WACI DIDComm - Issue Credential
+
+- [waci-didcomm](https://identity.foundation/waci-didcomm)   
+- [issue-credential-v3](https://github.com/decentralized-identity/waci-didcomm/tree/main/issue_credential)  
+- [issue-credential-v3 AATH](https://github.com/hyperledger/aries-agent-test-harness/blob/main/aries-test-harness/features/issue-credential-v3.feature)  
+- [credential manifest](https://identity.foundation/credential-manifest/#credential-manifest-2)
