@@ -1,10 +1,9 @@
 🚧 WIP 🚧
 
-
-# out-of-band/create-invitation
+# Out Of Band
+## Create Invitation
 
 ```mermaid
-
 sequenceDiagram
     autonumber
     actor Inviter
@@ -45,10 +44,8 @@ sequenceDiagram
 6) InviterAgent returns the invitation URL to the Inviter
 7) Inviter publishes the invitation URL in the media of choice (website, email, card, qr code, etc.)
 
-# out-of-band/receive-invitation
-
+## Receive Invitation
 ```mermaid
-
 sequenceDiagram
     autonumber
     participant InviterAgent
@@ -98,6 +95,58 @@ sequenceDiagram
 9) InviterAgent replies to the InviteeAgent with a message. from-prior
 
 
-# TODO
+## TODO
 
 Review and add invitation state changes.
+
+# Issue Credential
+## WACI Flow
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Issuer
+    participant Issuer Agent
+    participant Media
+    participant Holder Agent
+    actor Holder
+    note over Issuer, Holder: Invitation
+    Issuer ->>+ Issuer Agent: Create invitation
+    Issuer Agent ->>- Issuer: Invitation
+    Issuer ->> Media: Publish invitation
+    Holder ->> Holder Agent: Read invitation
+    Holder Agent ->> Media: Read invitation
+    Media ->> Holder Agent: Invitation
+    Holder Agent ->> Issuer Agent: Accept invitation
+    Issuer Agent ->> Holder Agent: Create connection
+    note over Issuer, Holder: Issue Credential
+    Holder Agent ->> Issuer Agent: Propose Credential
+    Issuer Agent ->> Issuer Agent: Validate proposal
+    Issuer Agent ->> Holder Agent:Sends credential manifest and Fulfillment preview
+    Holder Agent ->> Holder: Present manifest and preview
+    Holder ->> Holder Agent: Accept manifest and preview
+    Holder Agent ->> Issuer Agent: Send credential application
+    Issuer Agent ->> Issuer Agent: Validate application
+    Issuer Agent ->> Holder Agent: Send credential fullfillment
+    Holder Agent ->> Holder: Present Fulfillment
+    Holder ->> Holder Agent: Accept Fulfillment
+    Holder Agent ->> Issuer Agent: Accept Fulfillment
+```
+## References
+
+## V1 rfc-0063
+
+[0036-issue-credential](https://github.com/hyperledger/aries-rfcs/tree/main/features/0036-issue-credential)
+
+[0036-issue-credential AATH](https://github.com/hyperledger/aries-agent-test-harness/blob/main/aries-test-harness/features/0036-issue-credential.feature)
+
+## V2 rfc-0453
+
+[0453-issue-credential-v2](https://github.com/hyperledger/aries-rfcs/tree/cd27fc64aa2805f756a118043d7c880354353047/features/0453-issue-credential-v2)  
+[0453-issue-credential-v2 AATH](https://github.com/hyperledger/aries-agent-test-harness/blob/main/aries-test-harness/features/0453-issue-credential-v2.feature)
+
+## V3 WACI
+
+[waci-didcomm](https://identity.foundation/waci-didcomm)   
+[issue-credential-v3](https://github.com/decentralized-identity/waci-didcomm/tree/main/issue_credential)  
+[issue-credential-v3 AATH](https://github.com/hyperledger/aries-agent-test-harness/blob/main/aries-test-harness/features/issue-credential-v3.feature)  
+[credential manifest](https://identity.foundation/credential-manifest/#credential-manifest-2)
