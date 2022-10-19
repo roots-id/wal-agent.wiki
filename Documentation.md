@@ -103,6 +103,34 @@ Review and add invitation state changes.
 
 ## WACI DIDComm - Issue Credential Flow
 
+The Issue Credential protocol consists of these messages:
+
+- `propose-credential` - potential Holder to Issuer (optional). Tells what the Holder hopes to receive.
+- `offer-credential` - Issuer to potential Holder (optional for some credential implementations; required for Hyperledger Indy). Tells what the Issuer intends to issue, and possibly, the price the Issuer expects to be paid.
+- `request-credential` - potential Holder to Issuer. If neither of the previous message types is used, this is the message that begins the protocol.
+- `issue-credential` - Issuer to new Holder. Attachment payload contains the actual credential.
+- `ack` - for confirmation
+- `problem-report` - for error handling.
+
+The protocol has 3 alternative beginnings:
+- The Holder can begin with a `propose-credential`
+- The Issuer can begin with an `offer-credential`
+- The Holder can begin with a `request-credential`
+
+The path of states in the protocol is as follows:
+- Issuer Agent States
+  - `proposal-received`
+  - `offer-sent`
+  - `request-received`
+  - `credential-issued`  
+- Holder States
+  - `proposal-sent` 
+  - `offer-received`
+  - `request-sent`
+  - `credential-received`
+
+
+
 ```mermaid
 sequenceDiagram
     autonumber
@@ -113,19 +141,22 @@ sequenceDiagram
     actor Holder
 
     note over Issuer, Holder: Protocol starts with an OOB invitation. goal_code: "streamlined-vc"
-    
+    opt
     Holder Agent ->> Issuer Agent: propose-credential
     Issuer Agent ->> Issuer Agent: validate proposal
+    end
+    opt Required if propose-credential was used
     Issuer Agent ->> Holder Agent: offer-credential (credential manifest)
     Holder Agent ->> Holder: Present credential manifest
     Holder ->> Holder Agent: Accepts manifest
+    end
     Holder Agent ->> Issuer Agent: request-credential (credential application)
     Issuer Agent ->> Issuer Agent: Validate application
     Issuer Agent ->> Holder Agent: issue-credential (credential fulfilment)
     Holder Agent ->> Issuer Agent: ack
 ```  
-**Steps:**
 
+**Steps:**  
 
 1) Holder Agent sends `propose-credential` - Tells what the Holder hopes to receive; Holder Agent state changes to `proposal_sent`
 2) Issuer Agent recieves and validates the proposal; Issuer Agent state changes to `proposal_received`
