@@ -168,20 +168,20 @@ sequenceDiagram
 9) ack - Acknowledgement that the credential has been received; Holder Agent state changes to `credential-received`
 
 
-# References
+## References
 
-## Issue Credential V1 - RFC-0063
+### Issue Credential V1 - RFC-0063
 
 - [0036-issue-credential](https://github.com/hyperledger/aries-rfcs/tree/main/features/0036-issue-credential)
 
 - [0036-issue-credential AATH](https://github.com/hyperledger/aries-agent-test-harness/blob/main/aries-test-harness/features/0036-issue-credential.feature)
 
-## Issue Credential V2 - RFC-0453
+### Issue Credential V2 - RFC-0453
 
 - [0453-issue-credential-v2](https://github.com/hyperledger/aries-rfcs/tree/cd27fc64aa2805f756a118043d7c880354353047/features/0453-issue-credential-v2)  
 - [0453-issue-credential-v2 AATH](https://github.com/hyperledger/aries-agent-test-harness/blob/main/aries-test-harness/features/0453-issue-credential-v2.feature)
 
-## Issue Credential V3 - WACI DIDComm 
+### Issue Credential V3 - WACI DIDComm 
 
 - [waci-didcomm](https://identity.foundation/waci-didcomm)   
 - [issue-credential-v3](https://github.com/decentralized-identity/waci-didcomm/tree/main/issue_credential)  
