@@ -136,7 +136,6 @@ sequenceDiagram
     autonumber
     actor Issuer
     participant Issuer Agent
-    participant Media
     participant Holder Agent
     actor Holder
 
