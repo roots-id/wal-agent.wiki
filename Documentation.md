@@ -146,8 +146,6 @@ sequenceDiagram
     opt
     Holder Agent ->> Issuer Agent: propose-credential
     Issuer Agent ->> Issuer Agent: validate proposal
-    end
-    opt Required if propose-credential was used
     Issuer Agent ->> Holder Agent: offer-credential (credential manifest)
     Holder ->> Holder Agent: Get credentials to be reviewed
     Holder Agent -->> Holder: Returns list of credentials
