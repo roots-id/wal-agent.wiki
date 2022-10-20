@@ -139,7 +139,10 @@ sequenceDiagram
     participant Holder Agent
     actor Holder
 
+    Issuer Agent ->> Issuer Agent: Create Issuer did:prism
+    Issuer Agent ->> Issuer Agent: Publish did:prism
     note over Issuer, Holder: Protocol starts with an OOB invitation. goal_code: "streamlined-vc"
+    Holder Agent ->> Holder Agent: Create Holder did:prism
     opt
     Holder Agent ->> Issuer Agent: propose-credential
     Issuer Agent ->> Issuer Agent: validate proposal
