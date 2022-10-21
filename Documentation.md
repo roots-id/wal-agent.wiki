@@ -179,7 +179,7 @@ sequenceDiagram
 ```  
 
 **Steps:**  
-
+TODO Review diagram and fix steps texts and numeration
 1) Holder Agent sends `propose-credential` - Tells what the Holder hopes to receive; Holder Agent state changes to `proposal_sent`
 2) Issuer Agent recieves and validates the proposal; Issuer Agent state changes to `proposal_received`
 3) Issuer Agent sends `offer-credential` - Tells what the Issuer intends to issue; Issuer Agent state changes to `offer_sent`
