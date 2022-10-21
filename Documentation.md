@@ -141,18 +141,31 @@ sequenceDiagram
 
     Issuer Agent ->> Issuer Agent: Create Issuer did:prism
     Issuer Agent ->> Issuer Agent: Publish did:prism
+
     note over Issuer, Holder: Protocol starts with an OOB invitation. goal_code: "streamlined-vc"
+
     Holder Agent ->> Holder Agent: Create Holder did:prism
+
     opt
     Holder Agent ->> Issuer Agent: propose-credential
-    Issuer Agent ->> Issuer Agent: validate proposal
+     
+    Issuer ->> Issuer Agent: Get proposals to be reviewed 
+    Issuer Agent -->> Issuer: Returns list of credentials
+    Issuer ->> Issuer Agent: Accepts a credential proposal 
     Issuer Agent ->> Holder Agent: offer-credential (credential manifest)
+
     Holder ->> Holder Agent: Get credentials to be reviewed
     Holder Agent -->> Holder: Returns list of credentials
     Holder ->> Holder Agent: Accepts manifest
+
     end
+
     Holder Agent ->> Issuer Agent: request-credential (credential application)
-    Issuer Agent ->> Issuer Agent: Validate application
+
+    Issuer ->> Issuer Agent: Get credential requests
+    Issuer Agent -->> Issuer: Returns list of requests
+    Issuer -> Issuer Agent: Accepts a request
+
     Issuer Agent ->> Holder Agent: issue-credential (credential fulfilment)
     Holder Agent ->> Issuer Agent: ack
 ```  
