@@ -152,7 +152,7 @@ sequenceDiagram
     Holder Agent ->> Issuer Agent: propose-credential
 
     Issuer ->> Issuer Agent: Get proposals to be reviewed 
-    Issuer Agent -->> Issuer: Returns list of credentials
+    Issuer Agent -->> Issuer: Returns list of proposals
     Issuer ->> Issuer Agent: Accepts a credential proposal 
     end
 
