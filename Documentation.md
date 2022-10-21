@@ -139,35 +139,43 @@ sequenceDiagram
     participant Holder Agent
     actor Holder
 
-    Issuer Agent ->> Issuer Agent: Create Issuer did:prism
-    Issuer Agent ->> Issuer Agent: Publish did:prism
+    note right of Issuer Agent: Issuer Agent must have a previously<br>published did:prism (Issuer DID)
 
-    note over Issuer, Holder: Protocol starts with an OOB invitation. goal_code: "streamlined-vc"
+    note over Issuer, Holder: The protocol starts with an OOB invitation not shown in this diagram. goal_code: "streamlined-vc"
 
-    Holder Agent ->> Holder Agent: Create Holder did:prism
+    Holder Agent ->> Holder Agent: Create a did:prism<br>(Holder DID/Credential Subject)
 
+    note over Issuer, Holder: ℹ OPTIONAL - Credential negotiation cycle
+    
+    loop Stops when the Holder accepts the manifest (🏁) or when an error happens
     opt
     Holder Agent ->> Issuer Agent: propose-credential
-     
+
     Issuer ->> Issuer Agent: Get proposals to be reviewed 
     Issuer Agent -->> Issuer: Returns list of credentials
     Issuer ->> Issuer Agent: Accepts a credential proposal 
+    end
+
     Issuer Agent ->> Holder Agent: offer-credential (credential manifest)
 
     Holder ->> Holder Agent: Get credentials to be reviewed
     Holder Agent -->> Holder: Returns list of credentials
-    Holder ->> Holder Agent: Accepts manifest
-
+    
+    alt
+    Holder ->> Holder Agent: 🏁 - Accepts manifest
+    else
+    Holder ->> Holder Agent: Proposes changes
+    end
     end
 
     Holder Agent ->> Issuer Agent: request-credential (credential application)
 
     Issuer ->> Issuer Agent: Get credential requests
     Issuer Agent -->> Issuer: Returns list of requests
-    Issuer -> Issuer Agent: Accepts a request
+    Issuer ->> Issuer Agent: Accepts a request
 
     Issuer Agent ->> Holder Agent: issue-credential (credential fulfilment)
-    Holder Agent ->> Issuer Agent: ack
+    Holder Agent ->> Issuer Agent: ack 
 ```  
 
 **Steps:**  
