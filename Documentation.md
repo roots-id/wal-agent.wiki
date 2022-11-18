@@ -21,9 +21,9 @@ sequenceDiagram
     Inviter->>Media: Publish invitation  
 ```  
 **Steps** 
-1) Inviter request the InviterAgent to create an invitation. The Inviter provides the service-endpoint, the alias of the connection and the invitation mode (simple/multi)
-2) InviterAgent takes the service-endpoint and creates a DID (myDID)
-3) InviterAgent creates an oob-invitation message URL with the DID 
+1) Inviter request the InviterAgent to create an invitation. The Inviter provides the service-endpoint, and the alias of the connection 
+2) InviterAgent takes the service-endpoint and creates a [peer DID](https://identity.foundation/peer-did-method-spec/) (myDID)
+3) InviterAgent creates an [oob-invitation](https://identity.foundation/didcomm-messaging/spec/#out-of-band-messages) message URL with the DID 
 4) InviterAgent creates a connection record, which includes:  
     |Field |Description|
     |---|---|  
@@ -82,8 +82,8 @@ sequenceDiagram
     |alias | the alias provided by the Invitee
     |state | invitation-received (TBD)
     |theirRole | "inviter"
-    |theirDid | inviter DID (oob-invitation from value)
-    |connectionProtocol | "didcomm/2.0" (from oob-invitation)
+    |theirDid | inviter DID (oob-invitation `from` attribute)
+    |connectionProtocol | "didcomm/2.0" (taken from oob-invitation)
     |routingState | empty
     |myDid | the DID created by the InviteeAgent
     |createdAt | current date
